@@ -1,0 +1,118 @@
+{% extends 'temp/homebase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Free Trail</title>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            width: 400px;
+      margin: 100px auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      color: #fff;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            width: 100%;
+        }
+
+        .form-group {
+            width: 48%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .input-icon {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            padding: 5px 10px;
+        }
+
+        .input-icon i {
+            margin-right: 10px;
+            color: #555;
+        }
+
+        .input-icon input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1em;
+            padding: 10px 0;
+            background: transparent;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        input[type="submit"] {
+            background-color: #000066;
+        }
+
+        input[type="reset"] {
+            background-color: #cc0000;
+}
+.full-width {
+    width: 100% !important;
+    padding: 10px 0;
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h1>Free Trial</h1>
+
+<div class="form-group full-width">
+    <div class="input-icon">
+        <i class="fas fa-envelope"></i> <!-- Changed icon -->
+        <input type="email" id="email" name="email" required placeholder="Email">
+    </div>
+</div>
+
+<div class="form-group full-width">
+    <input type="submit" value="Register">
+</div>
+
+        </form>
+    </div>
+</body>
+</html>
+
+
+{% endblock %}

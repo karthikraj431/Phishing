@@ -1,0 +1,29 @@
+{% extends 'temp/userbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>User View Completed Work</title>
+</head>
+<body>
+<table border="5" class="table table-secondary">
+	<tr>
+		<th>Consultant Usernsme</th>
+		<th>Work</th>
+		<th>Date</th>
+		<th>Time</th>
+		<th>Status</th>
+	</tr>
+    {% for i in ab %}
+	<tr>
+		<td>{{ i.cons.username }}</td>
+		<td>{{ i.work.work }}</td>
+		<td>{{ i.date }}</td>
+		<td>{{ i.time }}</td>
+		<td>{{ i.status }}</td>
+	</tr>
+    {% endfor %}
+</table>
+</body>
+</html>
+{% endblock %}

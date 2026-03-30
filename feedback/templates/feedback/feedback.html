@@ -1,0 +1,108 @@
+{% extends 'temp/userbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 100px 20px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        table {
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        td {
+            padding: 10px;
+            text-align: left;
+            color: white;
+            vertical-align: top;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            resize: vertical;
+            font-size: 14px;
+            background-color: rgba(0,0,0, 0.4);
+            color: #ffffff;
+            border: none;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #00aaff;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #008fcc;
+        }
+
+        ::placeholder {
+            color: #7a7a7a;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <form method="post">
+                {% csrf_token %}
+                <h1>Feedback</h1>
+                <table>
+                    <tr>
+                        <td>Feedback</td>
+                        <td><textarea name="feed" rows="4" cols="30" required placeholder="Kindly enter your feedback"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><input type="submit" name="Submit" value="Submit"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+{% endblock %}

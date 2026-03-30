@@ -1,0 +1,173 @@
+{% extends 'temp/homebase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      background-image: url('/static/assets/img/cs1.jpg');
+      background-size: cover;
+      background-position: center;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+      width: 350px;
+      margin: 10% auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      color: #fff;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .input-group {
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px 12px 42px; /* Enough padding for icon */
+      border: none;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      outline: none;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+
+    .form-control::placeholder {
+      color: #ffffffcc;
+    }
+
+    .form-control:focus {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .button-row input[type="submit"],
+    .button-row input[type="reset"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+
+    .button-row input[type="submit"] {
+      background-color: #003366;
+    }
+
+    .button-row input[type="reset"] {
+      background-color: #cc0000;
+    }
+
+    .button-row input:hover {
+      opacity: 0.9;
+    }
+      .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #7a7a7a;
+  font-size: 16px;
+}
+
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <form id="loginForm" method="post">
+    {% csrf_token %}
+    <h1>LOGIN</h1>
+
+    <div class="input-group">
+      <span class="input-icon"><i class="fas fa-user"></i></span>
+      <input type="text" name="user" class="form-control" placeholder="Username" required>
+    </div>
+<div class="input-group">
+  <span class="input-icon"><i class="fas fa-lock"></i></span>
+  <input type="password" id="password" name="pass" class="form-control" placeholder="Password" required>
+  <span class="toggle-password" onclick="togglePasswordVisibility()">
+    <i class="fas fa-eye" id="eyeIcon"></i>
+  </span>
+</div>
+
+    <div class="button-row">
+      <input type="submit" value="Login">
+      <input type="reset" value="Clear">
+    </div>
+  </form>
+</div>
+<script>
+  function togglePasswordVisibility() {
+    const passwordInput = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      eyeIcon.classList.remove("fa-eye");
+      eyeIcon.classList.add("fa-eye-slash");
+    } else {
+      passwordInput.type = "password";
+      eyeIcon.classList.remove("fa-eye-slash");
+      eyeIcon.classList.add("fa-eye");
+    }
+  }
+
+  // Existing script for messages
+  window.onload = function () {
+    {% for message in messages %}
+      alert("{{ message }}");
+    {% endfor %}
+  };
+
+  document.getElementById("loginForm").addEventListener("submit", function () {
+    alert("Logging in...");
+  });
+</script>
+
+</body>
+</html>
+
+
+{% endblock %}

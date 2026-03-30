@@ -1,0 +1,28 @@
+{% extends 'temp/consultantbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title> view message</title>
+</head>
+<body>
+<center>
+	<h2>view message</h2>
+	<table border="3" class=" table table-striped table-bordered" >
+		<tr>
+			<th>message</th>
+			<th>sender id</th>
+			<th>status</th>
+		</tr>
+        {% for i in x %}
+		<tr>
+			<td>{{ i.message }}</td>
+			<td>{{ i.sender_id }}</td>
+			<td>{{ i.status }}</td>
+		</tr>
+        {% endfor %}
+	</table>
+</center>
+</body>
+</html>
+{% endblock %}

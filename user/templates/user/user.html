@@ -1,0 +1,230 @@
+{% extends 'temp/homebase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            {#background-image: url('/static/img/p7.png');#}
+            {#background-size: cover;#}
+            {#background-position: center;#}
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            {#width: 600px;#}
+            {#padding: 30px;#}
+            {#border: 2px solid #ccc;#}
+            {#border-radius: 8px;#}
+            {#background-color: rgba(255, 255, 255, 0.8);#}
+            {#margin: 100px auto;#}
+            {#box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);#}
+        width: 600px;
+      margin: 100px auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      color: #fff;
+    }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            width: 100%;
+        }
+
+        .form-group {
+            width: 48%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .icon-input {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 5px 10px;
+        }
+
+        .icon-input i {
+            margin-right: 10px;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .icon-input input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 10px 0;
+            font-size: 1em;
+            background: transparent;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        input[type="submit"] {
+            background-color: #000066;
+        }
+
+        input[type="reset"] {
+            background-color: #cc0000;
+        }
+        .full-width {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.full-width input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background: #fff;
+    border-radius: 4px;
+    color: #000;
+}
+        .custom-file-input {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    color: #777;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: #f9f9f9;
+  }
+
+  .custom-file-input input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+    </style>
+</head>
+<body>
+    <div class="form-container" >
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h1>User Register</h1>
+
+            <!-- Username -->
+            <div class="form-group">
+                <div class="icon-input">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="user" name="user" required placeholder="Username">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <div class="icon-input">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="pass" name="pass" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" placeholder="Password">
+                </div>
+            </div>
+
+            <!-- Name -->
+            <div class="form-group">
+                <div class="icon-input">
+                    <i class="fas fa-id-card"></i>
+                    <input type="text" id="name" name="name" required placeholder="Name">
+                </div>
+            </div>
+
+            <!-- DOB -->
+            <div class="form-group">
+                <div class="icon-input">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="dob" name="dob" required placeholder="DOB">
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <div class="icon-input">
+                    <i class="fas fa-phone"></i>
+                    <input type="text" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="Phone">
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <div class="icon-input">
+                    <i class="fas fa-envelope"></i>
+                    <input type="text" id="email" name="email" required placeholder="Email">
+                </div>
+            </div>
+<div class="form-group full-width">
+    <div class="icon-input">
+  <label class="custom-file-input">
+    <i class="fas fa-image"></i>
+    <span id="file-label-text">Insert your image</span>
+    <input type="file" name="photo" id="photoInput" required onchange="updateFileName()">
+  </label>
+    </div>
+</div>
+
+
+            <!-- Buttons -->
+            <div class="form-group" style="width: 50%; padding-top: 20px;">
+                <input type="submit" value="Register">
+            </div>
+            <div class="form-group" style="width: 50%; padding-top: 20px;">
+                <input type="reset" value="Clear">
+            </div>
+        </form>
+    </div>
+<script>
+  const input = document.getElementById('photoInput');
+  const labelText = document.getElementById('file-label-text');
+  const form = document.querySelector('form');
+
+  function updateFileName() {
+    const fileName = input.files.length > 0 ? input.files[0].name : 'Insert your image';
+    labelText.textContent = fileName;
+  }
+
+  form.addEventListener('reset', () => {
+    // Reset label after slight delay to allow input reset
+    setTimeout(() => {
+      labelText.textContent = 'Insert your image';
+    }, 0);
+  });
+</script>
+
+
+</body>
+</html>
+{% endblock %}

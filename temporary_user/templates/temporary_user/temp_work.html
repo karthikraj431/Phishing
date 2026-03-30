@@ -1,0 +1,111 @@
+{% extends 'temp/freeuserbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assigned Work</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 100px 20px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        td {
+            padding: 12px 10px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        input[type="submit"] {
+            background-color: #00aaff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #008fcc;
+        }
+
+        ::placeholder {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+{#    <div class="overlay">#}
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                <h1>Add your Link</h1>
+                <table>
+                    <tr>
+                        <td>Work</td>
+                        <td><input type="text" name="work" required placeholder="Paste your link here"></td>
+                    </tr>
+                    <tr>
+                        <td>Description</td>
+                        <td><textarea name="des" rows="3" placeholder="Enter description" required></textarea></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <input type="submit" name="Submit" value="Submit">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+{#    </div>#}
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends 'temp/consultantbase.html' %}
+{% block base %}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Status</title>#}
+{#    <style>#}
+{#        html, body {#}
+{#            height: 100%;#}
+{#            margin: 0;#}
+{#            font-family: Arial, sans-serif;#}
+{#            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;#}
+{#            background-size: cover;#}
+{#            color: white;#}
+{#            overflow-y: auto;#}
+{#        }#}
+{##}
+{#        .overlay {#}
+{#            min-height: 100vh;#}
+{#            background-color: rgba(0, 0, 0, 0.5);#}
+{#            padding: 100px 20px 50px;#}
+{#            display: flex;#}
+{#            justify-content: center;#}
+{#            align-items: flex-start;#}
+{#        }#}
+{##}
+{#        .container {#}
+{#            background-color: rgba(0,0,0, 0.05);#}
+{#            padding: 30px;#}
+{#            width: 90%;#}
+{#            max-width: 600px;#}
+{#            border-radius: 10px;#}
+{#            box-shadow: 0 0 20px rgba(0,0,0,0.4);#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        h1 {#}
+{#            margin-bottom: 30px;#}
+{#            color: #ffffff;#}
+{#        }#}
+{##}
+{#        table {#}
+{#            width: 100%;#}
+{#            margin: 0 auto;#}
+{#            border-spacing: 0;#}
+{#        }#}
+{##}
+{#        td {#}
+{#            padding: 10px;#}
+{#            color: white;#}
+{#            text-align: left;#}
+{#        }#}
+{##}
+{#        select,#}
+{#        input[type="file"],#}
+{#        input[type="submit"] {#}
+{#            width: 100%;#}
+{#            padding: 10px;#}
+{#            border: none;#}
+{#            border-radius: 5px;#}
+{#            background-color: rgba(0, 0, 0, 0.6);#}
+{#            color: white;#}
+{#        }#}
+{##}
+{#        input[type="submit"] {#}
+{#            background-color: #00aaff;#}
+{#            cursor: pointer;#}
+{#            font-weight: bold;#}
+{#        }#}
+{##}
+{#        input[type="submit"]:hover {#}
+{#            background-color: #008fcc;#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{#    <div class="overlay">#}
+{#        <div class="container">#}
+{#            <form method="POST">#}
+{#                {% csrf_token %}#}
+{#                <h1>Status</h1>#}
+{#                <table>#}
+{#                    <tr>#}
+{#                        <td>Work</td>#}
+{#                        <td>#}
+{#                            <select name="assg" >#}
+{#                                {% for i in a %}#}
+{#                                    <option value="{{ i.work_id }}">{{ i.work }}</option>#}
+{#                                {% endfor %}#}
+{#                            </select>#}
+{#                        </td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Status File</td>#}
+{#                        <td><input type="text" name="status" required></td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td></td>#}
+{#                        <td><input type="submit" name="Submit" value="Submit"></td>#}
+{#                    </tr>#}
+{#                </table>#}
+{#            </form>#}
+{#        </div>#}
+{#    </div>#}
+{#</body>#}
+{#</html>#}
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Status</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 100px 20px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255,255,255, 0.9);
+            text-align: center;
+        }
+
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        select,
+        input[type="text"],
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+        }
+
+        input[type="submit"] {
+            background-color: #00aaff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #008fcc;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: white">Status</h1>
+     {% for i in a %}
+        <div class="container">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="assg">Work</label>
+{#                    <select name="assg" id="assg">#}
+{##}
+{#                            <option value="{{ i.work_id }}">{{ i.work }}</option>#}
+{##}
+{#                    </select>#}
+                <input type="text" id="assg" value="{{ i.work }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status File</label>
+                    <input type="text" id="status" name="status" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" name="Submit" value="Submit">
+                </div>
+            </form>
+
+        </div>
+ {% endfor %}
+</body>
+</html>
+
+
+{% endblock %}

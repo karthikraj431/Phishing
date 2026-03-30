@@ -1,0 +1,169 @@
+{% extends 'temp/adminbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Consultant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        body {
+    background-image: url('/static/assets/img/cs1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* <== This makes the background fixed */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1c1c2b;
+    color: #fff;
+}
+
+
+        h1 {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 32px;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            padding: 0 20px 40px;
+            max-width: 1500px;
+            margin: 0 auto;
+             position: relative;
+    z-index: 1;
+        }
+
+
+
+        .card {
+    display: flex;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    padding: 20px;
+    gap: 10px; /* reduced from 20px to 10px */
+}
+
+        .image-container {
+    flex: 0 0 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.image-container img {
+    width: 130px;
+    height: 160px; /* back to rectangular height */
+    object-fit: cover;
+    border-radius: 8px; /* slightly rounded corners instead of a circle */
+    border: 3px solid #fff;
+}
+
+
+
+        .card-content-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .card-content {
+            flex: 1 1 70%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .info {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .info strong {
+            display: inline-block;
+            width: 100px;
+            color: #ccc;
+        }
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* 50% transparent black */
+    z-index: 0;
+}
+
+
+        .action-buttons a {
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+        @media (max-width: 1000px) {
+            .card {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .card-content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                text-align: center;
+            }
+
+
+            .action-buttons a {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+<br><br><br>
+<h1 style="color: white">Manage Consultant</h1>
+
+<div class="card-grid">
+    {% for i in ab %}
+    <div class="card">
+        <div class="image-container">
+            <img src="/static/{{ i.photo }}" alt="Consultant Photo">
+        </div>
+        <div class="card-content-wrapper">
+            <div class="card-content">
+                <div class="info"><strong>ID:</strong> {{ i.cons_id }}</div>
+                <div class="info"><strong>Name:</strong> {{ i.name }}</div>
+                <div class="info"><strong>Phone:</strong> {{ i.phone_no }}</div>
+                <div class="info"><strong>Email:</strong> {{ i.email }}</div>
+                <div class="info"><strong>DOB:</strong> {{ i.dob }}</div>
+                <div class="info"><strong>Resume:</strong><a href="/static/{{ i.resume }}">View</a></div>
+                <div class="info"><strong>Result:</strong> {{ i.result }}</div>
+                <a href="/consultant/accept/{{ i.cons_id }}" class="btn btn-primary">Accept</a>
+                <a href="/consultant/reject/{{ i.cons_id }}" class="btn btn-danger">Reject</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+</body>
+</html>
+
+{% endblock %}

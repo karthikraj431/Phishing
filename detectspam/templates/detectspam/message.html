@@ -1,0 +1,27 @@
+{% extends 'temp/consultantbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>message</title>
+</head>
+<body>
+<center>
+	<h2>Message</h2>
+	<form method="post">
+        {% csrf_token %}
+		<table>
+			<tr>
+				<td>message</td>
+				<td><input type="text" name="msg"></td>
+			</tr>
+			<tr>
+				<td></td>
+				<td><input type="submit" name="" value="submit"></td>
+			</tr>
+		</table>
+	</form>
+</center>
+</body>
+</html>
+{% endblock %}

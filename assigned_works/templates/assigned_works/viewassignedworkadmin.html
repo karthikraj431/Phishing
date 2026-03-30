@@ -1,0 +1,127 @@
+{% extends 'temp/adminbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Assigned Work</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .overlay {
+    min-height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    padding: 100px 20px 50px; /* Top padding increased to push content lower */
+}
+
+
+        .container {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    margin: 0 auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 1000px;
+    text-align: center; /* Center all text content */
+}
+
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 40px auto; /* Top & bottom margin: 40px, auto centers horizontally */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+th:first-child {
+    border-top-left-radius: 10px;
+}
+
+th:last-child {
+    border-top-right-radius: 10px;
+}
+
+tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}
+
+th, td {
+    border: none; /* Removes the grid lines */
+    padding: 12px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+}
+
+
+        a {
+            color: #00aaff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+        <h1>View Assigned Work & Assign</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Work ID</th>
+                        <th>Temporary ID</th>
+                        <th>Username</th>
+                        <th>Work</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in ab %}
+                    <tr>
+                        <td>{{ i.work_id }}</td>
+                        <td>{{ i.temp }}</td>
+                        <td>{{ i.user.name }}</td>
+                        <td>{{ i.work }}</td>
+                        <td>{{ i.description }}</td>
+                        <td><a href="/assigned_works/assign/{{ i.work_id }}">Assign</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+
+
+{% endblock %}

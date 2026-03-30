@@ -1,0 +1,269 @@
+{% extends 'temp/consultantbase.html' %}
+{% block base %}
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#    <title>Login</title>#}
+{#    <style>#}
+{#        /* Background image */#}
+{#        body {#}
+{#            background-image: url('/static/img/p6.png');#}
+{#            background-size: cover;#}
+{#            background-position: center;#}
+{#            font-family: Arial, sans-serif;#}
+{#            margin: 0;#}
+{#            padding: 0;#}
+{#        }#}
+{##}
+{#        /* Form container */#}
+{#        .form-container {#}
+{#            width: 350px;#}
+{#            padding: 30px;#}
+{#            border: 2px solid #ccc;#}
+{#            border-radius: 8px;#}
+{#            background-color: rgba(255, 255, 255, 0.8);#}
+{#            margin: 100px auto;#}
+{#            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);#}
+{#        }#}
+{##}
+{#        /* Form styles */#}
+{#        h1 {#}
+{#            text-align: center;#}
+{#            color: #333;#}
+{#        }#}
+{##}
+{#        table {#}
+{#            width: 100%;#}
+{#        }#}
+{##}
+{#        td {#}
+{#            padding: 10px;#}
+{#        }#}
+{##}
+{##}
+{#        /* Buttons */#}
+{#        input[type="submit"], input[type="reset"] {#}
+{#            width: 100%;#}
+{#            color: white;#}
+{#            border: none;#}
+{#            cursor: pointer;#}
+{#        }#}
+{##}
+{#        input[type="submit"] {#}
+{#            background-color: green;#}
+{#        }#}
+{##}
+{#        input[type="reset"] {#}
+{#            background-color: red;#}
+{#        }#}
+{##}
+{#        input[type="submit"]:hover {#}
+{#            background-color: darkgreen;#}
+{#        }#}
+{##}
+{#        input[type="reset"]:hover {#}
+{#            background-color: darkred;#}
+{#        }#}
+{##}
+{#        /* Result base style */#}
+{#        .result {#}
+{#            margin-top: 20px;#}
+{#            padding: 15px;#}
+{#            border: 2px solid;#}
+{#            border-radius: 5px;#}
+{#            font-weight: bold;#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        /* Spam result - green */#}
+{#        .not-spam {#}
+{#            border-color: green;#}
+{#            background-color: #e6ffe6;#}
+{#            color: green;#}
+{#        }#}
+{##}
+{#        /* Not spam result - red */#}
+{#        .spam {#}
+{#            border-color: red;#}
+{#            background-color: #ffe6e6;#}
+{#            color: red;#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{#    <div class="form-container">#}
+{#        <form method="post">#}
+{#            {% csrf_token %}#}
+{#            <h1>Check Spam Link</h1>#}
+{##}
+{##}
+{#            {% if res %}#}
+{#                <div class="result {% if res == 'Spam' %} spam {% elif res == 'Not a Spam Link' %} not-spam {% endif %}">#}
+{#                    {{ res }}#}
+{#                </div>#}
+{#            {% endif %}#}
+{##}
+{#        {% if loc %}#}
+{#    <div>#}
+{#        <h3>Location Details</h3>#}
+{#        <ul>#}
+{#            {% for key, value in loc.items %}#}
+{#                <li>{{ key }}: {{ value }}</li>#}
+{#            {% endfor %}#}
+{#        </ul>#}
+{#    </div>#}
+{#{% endif %}#}
+{#        </form>#}
+{#    </div>#}
+{#</body>#}
+{#</html>#}
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Check Spam Link</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 40px 35px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 100%;
+            padding: 10px 15px;
+            margin-top: 10px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #fff;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(145deg, #16a34a, #15803d);
+        }
+
+        input[type="reset"] {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(145deg, #15803d, #166534);
+        }
+
+        input[type="reset"]:hover {
+            background: linear-gradient(145deg, #b91c1c, #991b1b);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .spam {
+            border-color: red;
+            background-color: rgba(255, 0, 0, 0.1);
+            color: #f87171;
+        }
+
+        .not-spam {
+            border-color: green;
+            background-color: rgba(0, 255, 0, 0.1);
+            color: #4ade80;
+        }
+
+        h3 {
+            color: #93c5fd;
+            margin-top: 25px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            color: #d1d5db;
+            text-align: left;
+        }
+
+        li {
+            margin-bottom: 5px;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                <h1>Result</h1>
+
+                {% if res %}
+                    <div class="result {% if res == 'Spam' %}spam{% elif res == 'Not a Spam Link' %}not-spam{% endif %}">
+                        {{ res }}
+                    </div>
+                {% endif %}
+
+                {% if loc %}
+                    <h3>Location Details</h3>
+                    <ul>
+                        {% for key, value in loc.items %}
+                            <li><strong>{{ key }}</strong>: {{ value }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+
+{% endblock %}

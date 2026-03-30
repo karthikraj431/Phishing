@@ -1,0 +1,121 @@
+{% extends 'temp/adminbase.html' %}
+{% block base %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/assets/img/cs1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 100px 20px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            margin: 0 auto;
+            border-spacing: 0;
+        }
+
+        td {
+            padding: 5px 10px;
+            color: white;
+            text-align: center;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        select {
+    width: 100%; /* fills the 65% td */
+    max-width: 100%; /* prevents overflow */
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+
+        input[type="submit"] {
+            background-color: #00aaff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #008fcc;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <h1>Assign Work</h1>
+            <form method="POST">
+                {% csrf_token %}
+                <table>
+                    <tr>
+    <td style="width: 100px; white-space: nowrap;">Consultant :</td>
+    <td style="width: 65%;">
+        <select name="stat">
+            {% for i in ab %}
+            <option value="{{ i.cons_id }}">{{ i.username }}</option>
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+
+
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input type="submit" name="Submit" value="Submit">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+{% endblock %}
